@@ -1,0 +1,92 @@
+revu_app/
+├── android/                          # Android 네이티브 설정
+│   ├── app/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       └── AndroidManifest.xml  # 앱 권한 설정 (이미지, 카메라)
+│   │   └── build.gradle             # Android 빌드 설정 (minSdk=21)
+│   └── gradle/                       # Gradle 빌드 시스템
+│
+├── ios/                              # iOS 설정 (사용 안 함)
+├── linux/                            # Linux 설정 (사용 안 함)
+├── macos/                            # macOS 설정 (사용 안 함)
+├── web/                              # Web 설정 (사용 안 함)
+├── windows/                          # Windows 설정 (사용 안 함)
+│
+├── lib/                              # 💙 Flutter 앱의 핵심 코드
+│   ├── models/                       # 📊 데이터 모델
+│   │   ├── content.dart             # 콘텐츠(영화/책) 데이터 구조
+│   │   │                            # - id, title, category, imagePath, createdAt
+│   │   │                            # - toMap(), fromMap() 메서드
+│   │   └── review.dart              # 리뷰 데이터 구조
+│   │                                # - id, contentId, rating, comment, 
+│   │                                # - memorableQuote, watchedAt
+│   │
+│   ├── screens/                      # 📱 화면(UI) 파일들
+│   │   ├── main_navigation.dart     # 메인 네비게이션 (하단 탭바)
+│   │   │                            # - 홈/검색/내리뷰 3개 탭
+│   │   │
+│   │   ├── home_screen.dart         # 홈 화면
+│   │   │                            # - 콘텐츠 목록 그리드 표시
+│   │   │                            # - 카테고리 필터 (전체/영화/책)
+│   │   │                            # - + 버튼으로 추가
+│   │   │
+│   │   ├── category_select_screen.dart  # 카테고리 선택
+│   │   │                            # - 영화/책 선택 화면
+│   │   │
+│   │   ├── add_content_screen.dart  # 콘텐츠 추가
+│   │   │                            # - 이미지 선택 (image_picker)
+│   │   │                            # - 제목 입력
+│   │   │                            # - 카테고리 표시
+│   │   │
+│   │   ├── calendar_screen.dart     # 날짜 선택
+│   │   │                            # - table_calendar로 관람일 선택
+│   │   │                            # - 미래 날짜 선택 불가
+│   │   │
+│   │   ├── review_form_screen.dart  # 리뷰 작성
+│   │   │                            # - 별점 입력 (flutter_rating_bar)
+│   │   │                            # - 감상평 텍스트 입력
+│   │   │                            # - 인상 깊은 문장 입력
+│   │   │                            # - DB에 저장
+│   │   │
+│   │   ├── detail_screen.dart       # 상세보기
+│   │   │                            # - 포스터 이미지
+│   │   │                            # - 별점, 관람일 표시
+│   │   │                            # - 감상평, 인상문장 표시
+│   │   │                            # - 삭제 기능
+│   │   │
+│   │   └── search_screen.dart       # 검색
+│   │                                # - 제목으로 검색
+│   │                                # - 검색 결과 리스트 표시
+│   │
+│   ├── services/                     # 🗄️ 데이터베이스 관련
+│   │   └── database_helper.dart     # SQLite 데이터베이스 헬퍼
+│   │                                # - 싱글톤 패턴
+│   │                                # - contents, reviews 테이블 생성
+│   │                                # - CRUD 메서드 (추가/조회/수정/삭제)
+│   │                                # - Windows용 sqflite_common_ffi 지원
+│   │
+│   ├── utils/                        # 🛠️ 유틸리티 (현재 비어있음)
+│   │                                # - 이미지 압축 등 추가 가능
+│   │
+│   └── main.dart                     # 🚀 앱 진입점
+│                                    # - Windows용 sqflite 초기화
+│                                    # - MaterialApp 설정
+│                                    # - MainNavigation 실행
+│
+├── test/                             # 테스트 파일 (기본 생성)
+│
+├── .gitignore                        # Git 제외 파일 목록
+│                                    # - build/, .idea/, *.iml 등
+│
+├── pubspec.yaml                      # 📦 패키지 의존성 설정
+│                                    # - sqflite, sqflite_common_ffi
+│                                    # - image_picker, flutter_image_compress
+│                                    # - flutter_rating_bar, table_calendar
+│                                    # - intl, provider, path_provider
+│
+├── pubspec.lock                      # 패키지 버전 락 파일
+│
+├── analysis_options.yaml             # Dart 분석 옵션
+│
+└── README.md                         # 프로젝트 설명 (기본 생성)
